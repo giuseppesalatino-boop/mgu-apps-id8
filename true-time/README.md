@@ -1,12 +1,12 @@
 # True Time for iDrive 8
 
-> **iDrive 8 version (`true_time_id8` 1.0.0).** This is True Time from [mgu-apps](https://github.com/giuseppesalatino-boop/mgu-apps) (True Time 0.3.1), with its screens laid out for iDrive 8: the kit's iDrive 8 screens, drawn by the MGU Store's renderer (mgu-render) across a page about 2200 x 520 wide instead of 1600 x 520. On Acceleration and Braking the chart and the run's tests take the extra width; Results and Setup widen their two panels. What it measures, reads and saves is unchanged, and the rest of this README describes it as it is on iDrive 7. **Not yet tested on an iDrive 8 car.** It needs the MGU Store's Renderer (mgu-render), which the Store installs with it. Install it from the source `giuseppesalatino-boop/mgu-apps-id8`: see the [collection's README](../README.md#install-from-the-mgu-store), and [what still needs a car](../README.md#what-still-needs-a-car).
+> **iDrive 8 version (`true_time_id8` 1.1.0).** This is True Time from [mgu-apps](https://github.com/giuseppesalatino-boop/mgu-apps) (True Time 1.1.0), with its screens laid out for iDrive 8: the kit's iDrive 8 screens, drawn by the MGU Store's renderer (mgu-render) across a page about 2200 x 520 wide instead of 1600 x 520. On Acceleration and Braking the chart and the run's tests take the extra width; Results and Setup widen their two panels. What it measures, reads and saves is unchanged, and the rest of this README describes it as it is on iDrive 7. **Not yet tested on an iDrive 8 car.** It needs the MGU Store's Renderer (mgu-render), which the Store installs with it. Install it from the source `giuseppesalatino-boop/mgu-apps-id8`: see the [collection's README](../README.md#install-from-the-mgu-store), and [what still needs a car](../README.md#what-still-needs-a-car).
 
 **Acceleration and braking times on the BMW iDrive 7 (MGU) head unit, measured and corrected for the road's slope.** Performance meters time a run on whatever road it was on: a 1 % downhill takes a tenth or more off a 0-100 km/h, and much more off a 100-200. True Time works out how much the road went up or down during the run, from the DSC's acceleration sensor, and shows every time twice: as measured, and as it would have been on level ground.
 
 ![Acceleration: speed and elevation during a run](docs/acceleration.png)
 
-> **Status (0.3.0):** in use on a car (G31 520d, B47 DDE), installed from the MGU Store: runs, the DSC slope and the correction work. The engine unit's barometer is gone (the DDE's stayed put while driving), and with it Power on: the app reads only the car's own signals.
+> **Status (1.1.0):** in use on a car (G31 520d, B47 DDE), installed from the MGU Store: runs, the DSC slope and the correction work. The engine unit's barometer is gone (the DDE's stayed put while driving), and with it Power on: the app reads only the car's own signals. 1.1.0 adds Results as QR, the exit speed of distance tests and the collection's new look (labels in normal case, the chosen tab and buttons lit from below), not yet tried on the car.
 
 ## What it does
 
@@ -17,9 +17,9 @@ Four pages, plus the kit's Settings (colour theme, renderer, demo drive):
   - **rolling start:** drive at a steady speed (say 80 km/h), then floor it. The run starts at the lowest speed once the speed has risen 3 km/h above it.
 
   One run times every test it covers: a launch to 200 km/h gives 0-50 ... 0-200, 40-100, 80-120, 100-200, 200 m, 400 m, 1000 m. The run ends by itself when the speed hasn't gained 1 km/h within a second (it has settled) or drops, and is timed up to the top speed.
-  On screen: the speed, the time since the start, the distance and the elevation change, live; a chart of speed (left scale) and elevation in metres (right scale) over time; the run's tests as they come, then corrected.
+  On screen: the speed, the time since the start, the distance and the elevation change, live; the exit (trap) speed of each distance test, next to its name, and on Results measured / on level ground; a chart of speed (left scale) and elevation in metres (right scale) over time; the run's tests as they come, then corrected.
 - **Braking.** Press **Arm** while driving, then brake hard. The run starts when the speed falls 2.5 km/h within 0.3 s (about 0.24 g: coasting doesn't do that), and each test is timed from the moment the speed passes its start speed (100-0 starts at 100 km/h, so brake from a little above it). Time and braking distance, measured and corrected.
-- **Results.** The saved runs, newest first. Pick one: a table of its tests, measured and corrected, with the grade and the gap to the record. The record is the best **corrected** time of each test; a standing start keeps one with and one without the rollout, and demo runs have records of their own. **Show graph** puts the run back on its page (Acceleration or Braking), with its chart and its tests, until the next Arm. Delete a run, or all of them (each asks for a second press).
+- **Results.** The saved runs, newest first. Pick one: a table of its tests, measured and corrected, with the grade and the gap to the record. The record is the best **corrected** time of each test; a standing start keeps one with and one without the rollout, and demo runs have records of their own. **Show graph** puts the run back on its page (Acceleration or Braking), with its chart and its tests, until the next Arm. **As QR** shows the records and the latest 10 runs as plain-text QR codes: a phone's camera reads them as they are, no app needed (it needs the GPU renderer and Screen layout: Full screen). Delete a run, or all of them (each asks for a second press).
 - **Setup.** Units (metric / imperial), the one-foot rollout, the speedometer's error, slope correction on or off, ten custom speed ranges, and what the sensors are sending: the slope the DSC gives now, the DSC's acceleration, and the car's own road gradient signal (its number, in hex, and the whole message).
 
 ![Results: a run's tests, measured and corrected, and the gap to the record](docs/results.png)
@@ -81,3 +81,7 @@ Runs are saved one file each in `/var/opt/public/oap/oap_<uid>/data/runs/`, with
 Built on [idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) by cauliflowermossgrape (MIT): the runtime, the GPU renderer, the emulator and the installer, vendored in `vendor/idrive7-apps` without the parts True Time doesn't use ([VENDORED.md](../vendor/idrive7-apps/VENDORED.md)). Not affiliated with or endorsed by BMW. All trademarks belong to their owners.
 
 Values are estimates from the car's sensors: compare them with a proper tool before trusting them, and only drive like this on a closed course.
+
+## Licence
+
+MIT (LICENSE). `app/qr.js` and `app/qrlog.js` are the idrive7-apps kit's (MIT, cauliflowermossgrape), copied unchanged but for qrlog.js's path to the kit's sheet.js.

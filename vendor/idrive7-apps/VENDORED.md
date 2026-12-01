@@ -11,6 +11,12 @@ Left out to keep the repository small: the kit's own apps (`apps/`, where each a
 translated READMEs and the translated diagnostic texts (`kit/localization/diagnostic-full.*.json`), none of which
 these apps use.
 
+Backported from idrive7-apps of 2026-11-30 (da1207c, c20d65f, 6d175d6) for the collection's new look, as in mgu-apps:
+tabs, page buttons, status labels and badges in normal case (`nameCase`), the chosen tab and a primary button lit
+from below, buttons with 6 px corners, a pressed button lit with a ring spreading from it (`display.js`, `_press`).
+The rest of the newer kit (segments, chips, glyphs) is not taken. The background start and app.json `"autostart"`
+DPF Monitoring 1.2.0 needs are already in this kit (5555ef3).
+
 The patches in `../../patches/idrive7-apps/` are applied:
 - `emulator-windows-and-diagnostics.patch`: the emulator on Windows and its diagnostics hook (as in mgu-apps);
 - `id8-wide-page-emulator-manifest.patch` (this repository's): on iDrive 8 a screen with `"wide": true` gets a page as

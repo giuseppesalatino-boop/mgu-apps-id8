@@ -1,6 +1,6 @@
 # DPF Monitoring for iDrive 8
 
-> **iDrive 8 version (`dpf_id8` 1.1.1).** This is DPF Monitoring 1.1.1 from [mgu-apps](https://github.com/giuseppesalatino-boop/mgu-apps), that is [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) 0.1.6, with its screens laid out for iDrive 8: the kit's iDrive 8 screens, drawn by the MGU Store's renderer (mgu-render) across a page about 2200 x 520 wide instead of 1600 x 520. Overview's bars, Live data's histories and list, History's two halves and the experimental Regeneration page take the extra width; the kit's header shows the pages as tabs. What it measures, reads and saves is unchanged, and the rest of this README describes it as it is on iDrive 7. **Not yet tested on an iDrive 8 car.** It needs the MGU Store's Renderer (mgu-render), which the Store installs with it. Install it from the source `giuseppesalatino-boop/mgu-apps-id8`: see the [collection's README](../README.md#install-from-the-mgu-store), and [what still needs a car](../README.md#what-still-needs-a-car).
+> **iDrive 8 version (`dpf_id8` 1.2.0).** This is DPF Monitoring 1.2.0 from [mgu-apps](https://github.com/giuseppesalatino-boop/mgu-apps), that is [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) 0.1.16, with its screens laid out for iDrive 8: the kit's iDrive 8 screens, drawn by the MGU Store's renderer (mgu-render) across a page about 2200 x 520 wide instead of 1600 x 520. Overview's bars, Live data's histories and list, History's two halves and the experimental Regeneration page take the extra width; the kit's header shows the pages as tabs. What it measures, reads and saves is unchanged, and the rest of this README describes it as it is on iDrive 7. **Not yet tested on an iDrive 8 car.** It needs the MGU Store's Renderer (mgu-render), which the Store installs with it. Install it from the source `giuseppesalatino-boop/mgu-apps-id8`: see the [collection's README](../README.md#install-from-the-mgu-store), and [what still needs a car](../README.md#what-still-needs-a-car).
 
 The diesel particulate filter of a BMW diesel on the iDrive 7 (MGU) head unit, in the look of BMW's own screens: soot and ash load, regenerations (live, interrupted, history), differential pressure and exhaust temperatures, read from the diesel engine unit (DDE) with UDS `0x22` ReadDataByIdentifier only. Nothing is ever written to the car.
 
@@ -9,11 +9,18 @@ The diesel particulate filter of a BMW diesel on the iDrive 7 (MGU) head unit, i
 - **History:** the regenerations the app has watched and the intervals from the engine unit's memory.
 - **Regeneration** (off by default; Settings > Experimental): the coolant and exhaust temperatures, the distance since the last regeneration and the lock status, against reference values. Information only: its button is a placeholder, and no regeneration is ever requested.
 
-**1.1.0 is [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) 0.1.6** (MIT), with this collection's icon, id and name. Over 1.0.0 it brings:
-- the regeneration request (`44BB` = 6, *Regeneration requested*, waiting for the right conditions) told apart from a running regeneration (`44BB` = 4); this mapping was observed on sas46's car (X5 G05 25d) and may differ on other DDEs, so from 1.1.1 any other value but 0 still counts as a running regeneration, as in 1.0.0 (seen, timed and logged), with the value shown under it;
-- the engine coolant temperature from the car's bus (`CDS.statusEngineTemperature`);
-- the experimental Regeneration page above;
-- the pages only as tabs in the kit's header (no second row of the same buttons at the bottom).
+- **Background monitoring** (Settings > Background monitoring, **off by default**): with the app's screens closed it keeps reading the engine unit, so regenerations are seen, timed and logged (and shown on the instrument cluster) without opening the app. *Background: read every* sets its pace (2, 5, 10 (default), 30 or 60 s); with the app on screen, *Read the engine unit every* applies (1 to 10 s, default 2 s). Off, the app still starts with the car but reads nothing until it is opened. Both settings are this collection's.
+- **Instrument cluster notifications** (needs Cluster Render 0.6.9 or later on the car; on by default when it is there): regeneration requested, running and completed, as a temporary bar, a bar and a persistent icon, or a persistent bar, with a duration and a test notification.
+
+**1.2.0 is [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) 0.1.16** (MIT), with this collection's icon, id and name. Over 1.1.1 it brings:
+- both observed encodings of `44BB`: 1 and 6 = *Regeneration requested*, 2 and 4 = *Regeneration running*, 0 = idle; any other value is shown as *Regeneration status unknown* with the value (1.1.1 counted it as running). Live data shows the state in words, the raw value in Raw view;
+- background monitoring and cluster notifications (above); the app starts with the car (`autostart`);
+- a sleeping or silent engine unit gets a single probe, then reads slow down to 10, 20 and 60 s, and resume when it answers;
+- History shows the distance between regenerations and skips missing or out-of-order readings;
+- an experimental two-step Force regen preview on the Regeneration page: it sends nothing to the engine unit;
+- the collection's new look (labels in normal case, the chosen tab and buttons lit from below).
+
+Not yet validated in a car by sas46 (0.1.16). The collection's kit (`vendor/idrive7-apps`) has the background start and `autostart` backported for it (see its VENDORED.md).
 
 The identifiers are in `app/app.json` (`config.dpf`), from the public SGBD reference of the G-series DDE 8.3 (B37 / B47 / B57).
 
@@ -33,4 +40,4 @@ From this folder: `npm run emu` (an iDrive 8 screen; `npm run emu -- --id7` for 
 
 ## Licence
 
-MIT ([LICENSE](LICENSE)). The app is [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) (MIT, © sas46), grown from 2bhacker9's original DPF prototype ([idrive7-apps issue #88](https://github.com/cauliflowermossgrape/idrive7-apps/issues/88)); both copyright notices are in [LICENSE](LICENSE). Built on [idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) by cauliflowermossgrape (MIT). Not affiliated with or endorsed by BMW.
+MIT ([LICENSE](LICENSE)). The app is [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) (MIT, © sas46), grown from 2bhacker9's original DPF prototype ([idrive7-apps issue #88](https://github.com/cauliflowermossgrape/idrive7-apps/issues/88)); both copyright notices are in [LICENSE](LICENSE). `app/cluster_render_client.js` is Robert Nisipeanu's Cluster Render client, unmodified, under MPL-2.0 ([app/LICENSE](app/LICENSE)). Built on [idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) by cauliflowermossgrape (MIT). Not affiliated with or endorsed by BMW.
