@@ -54,11 +54,11 @@
       "kind": "app",
       "path": "dpf-monitoring/app",
       "title": "DPF Monitoring (iDrive 8, untested)",
-      "description": "NOT YET TESTED ON AN iDRIVE 8 CAR. Needs the MGU Store's Renderer (mgu-render): the Store installs it first if it is missing. The diesel particulate filter: soot and ash load, regenerations, differential pressure and exhaust temperatures from the diesel engine unit (DDE). Read-only.",
+      "description": "NOT YET TESTED ON AN iDRIVE 8 CAR. Needs the MGU Store's Renderer (mgu-render): the Store installs it first if it is missing. The diesel particulate filter: soot and ash load, regenerations, differential pressure, exhaust temperatures, AdBlue, EGR and injectors from the diesel engine unit (DDE). Read-only, except an optional regeneration request (off by default).",
       "texts": {
         "it": {
           "title": "DPF Monitoring (iDrive 8, non testata)",
-          "description": "NON ANCORA TESTATA SU UN'AUTO CON iDRIVE 8. Richiede il Renderer dello Store (mgu-render): se manca, lo Store lo installa prima. Il filtro antiparticolato: carico di fuliggine e cenere, rigenerazioni, pressione differenziale e temperature dei gas di scarico dalla centralina diesel (DDE). Sola lettura."
+          "description": "NON ANCORA TESTATA SU UN'AUTO CON iDRIVE 8. Richiede il Renderer dello Store (mgu-render): se manca, lo Store lo installa prima. Il filtro antiparticolato: carico di fuliggine e cenere, rigenerazioni, pressione differenziale, temperature dei gas di scarico, AdBlue, EGR e iniettori dalla centralina diesel (DDE). Sola lettura, tranne la richiesta di rigenerazione opzionale (spenta di default)."
         }
       },
       "mguHmi": ["ID8"],

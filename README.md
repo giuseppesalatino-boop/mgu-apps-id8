@@ -11,7 +11,7 @@ The **iDrive 8** versions of the apps in [mgu-apps](https://github.com/giuseppes
 |---|---|---|---|
 | **True Time** | [`true-time/`](true-time) | `true_time_id8` | Acceleration and braking times, measured and corrected for the road's slope (the DSC's acceleration sensor) |
 | **ECU Live Data** | [`ecu-live-data/`](ecu-live-data) | `boostline_id8` | Live engine data from the DDE (diesel) or DME (petrol), CSV logs, road dyno and drag timer, read-only. A fork of [boostline-idrive](https://github.com/clucraft/boostline-idrive) (MIT) |
-| **DPF Monitoring** | [`dpf-monitoring/`](dpf-monitoring) | `dpf_id8` | The diesel particulate filter: soot and ash load, regenerations, differential pressure and exhaust temperatures from the DDE, read-only. [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) (MIT) |
+| **DPF Monitoring** | [`dpf-monitoring/`](dpf-monitoring) | `dpf_id8` | The diesel particulate filter: soot and ash load, regenerations, differential pressure, exhaust temperatures, AdBlue, EGR and injectors from the DDE; an optional regeneration request (off by default). [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) (MIT) |
 
 ## Install from the MGU Store
 
@@ -96,7 +96,7 @@ Each app is worked on from its own folder: `cd true-time` (or `ecu-live-data`, `
 ## Disclaimer
 
 - **Not affiliated with BMW.** This is an independent, non-commercial project. It is not made, endorsed, supported or approved by BMW AG or any of its companies. BMW, iDrive and the names of BMW's models and control units are trademarks of BMW AG, used here only to say which cars and head units the software is for. No BMW logo, BMW software, BMW SDK or BMW data is part of this repository.
-- **Read-only.** The apps only read values the car already provides; they never write to, code or flash a control unit, and they do not unlock or bypass any paid or protected function of the car.
+- **Read-only, with one exception.** The apps only read values the car already provides (the one write is DPF Monitoring's regeneration request: off by default, sent only after the driver confirms it twice, at the driver's own risk); they never code or flash a control unit, and they do not unlock or bypass any paid or protected function of the car.
 - **At your own risk.** The software is provided "as is", without warranty of any kind (see LICENSE). Installing custom apps needs a modified head unit, which may affect the vehicle's warranty, and the values shown are estimates from the car's sensors. Use it only where it is legal and safe: performance runs only on closed courses, never on public roads, and don't operate the screen while driving.
 
 ## Licence
