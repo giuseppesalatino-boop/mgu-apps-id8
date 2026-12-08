@@ -1,6 +1,6 @@
 {
   "name": "dpf-monitoring-id8",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "DPF Monitoring: the diesel particulate filter on the BMW iDrive 8 head unit; an optional regeneration request (off by default)",
   "private": true,
   "license": "MIT",
